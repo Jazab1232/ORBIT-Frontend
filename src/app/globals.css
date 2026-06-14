@@ -1,26 +1,210 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent-primary: var(--accent-primary);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius: var(--radius-md);
+
+  /* Mapping to Shadcn tokens for compatibility but overridden with Orbit */
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--accent-primary);
+  
+  --color-primary: var(--accent-primary);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--bg-secondary);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-tertiary);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-tertiary);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #FFFFFF;
+  --color-card: var(--bg-primary);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-primary);
+  --color-popover-foreground: var(--text-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* ORBIT DESIGN TOKENS (LIGHT MODE) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --bg-tertiary: #F1F5F9;
+
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent-primary: #5B5BD6;
+
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+
+  /* Shadcn strict requirements using aliases */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --card: var(--bg-primary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-primary);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--bg-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-secondary);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--danger);
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+}
+
+.dark {
+  /* ORBIT DESIGN TOKENS (DARK MODE) */
+  --bg-primary: #0F1117;
+  --bg-secondary: #171B24;
+  --bg-tertiary: #1C212D;
+
+  --border-default: #252B36;
+  --border-strong: #2E3545;
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  --accent-primary: #5B5BD6;
+
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+
+  /* Shadcn strict requirements using aliases */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --card: var(--bg-primary);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-primary);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--bg-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-tertiary);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--bg-secondary);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--danger);
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+}
+
+/* ORBIT GLOBAL CLASSES & SYSTEMS */
+@layer components {
+  /* Typography System */
+  .text-display { @apply text-4xl font-bold tracking-tight text-text-primary leading-tight; }
+  .text-page-title { @apply text-2xl font-bold tracking-tight text-text-primary leading-snug; }
+  .text-section-title { @apply text-lg font-semibold text-text-primary leading-normal; }
+  .text-card-title { @apply text-base font-semibold text-text-primary leading-normal; }
+  .text-body { @apply text-sm font-normal text-text-primary leading-relaxed; }
+  .text-small { @apply text-xs font-medium text-text-secondary leading-normal; }
+  .text-caption { @apply text-[11px] font-medium text-text-muted tracking-wide uppercase; }
+
+  /* Surface System */
+  .surface { @apply bg-bg-primary text-text-primary; }
+  .surface-elevated { @apply bg-bg-secondary text-text-primary border border-border-default rounded-md shadow-sm; }
+  .surface-interactive { @apply bg-bg-primary hover:bg-bg-secondary transition-colors duration-200 cursor-pointer; }
+  .surface-selected { @apply bg-bg-tertiary border-accent-primary; }
+  
+  .card { @apply bg-bg-primary border border-border-default rounded-lg overflow-hidden; }
+  .card-header { @apply px-4 py-3 border-b border-border-default bg-bg-primary; }
+  .card-body { @apply p-4; }
+  .card-footer { @apply px-4 py-3 border-t border-border-default bg-bg-secondary flex items-center justify-end gap-2; }
+
+  /* Layout System */
+  .app-shell { @apply flex h-screen w-full bg-bg-primary overflow-hidden text-text-primary; }
+  .page-layout { @apply flex-1 overflow-y-auto bg-bg-secondary p-6 md:p-8; }
+  .content-layout { @apply max-w-7xl mx-auto w-full space-y-6; }
+  .sidebar-layout { @apply w-64 flex-shrink-0 border-r border-border-default bg-bg-primary overflow-y-auto; }
+  .container-sm { @apply max-w-3xl mx-auto w-full; }
+  .container-md { @apply max-w-5xl mx-auto w-full; }
+  .container-lg { @apply max-w-7xl mx-auto w-full; }
+  
+  /* Button System (Minimal, dense, Linear-style) */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary disabled:pointer-events-none disabled:opacity-50 h-8 px-3; }
+  .btn-primary { @apply bg-accent-primary text-white shadow-sm hover:bg-accent-primary/90 border border-transparent; }
+  .btn-secondary { @apply bg-bg-secondary text-text-primary border border-border-strong hover:bg-bg-tertiary shadow-sm; }
+  .btn-ghost { @apply hover:bg-bg-tertiary text-text-secondary hover:text-text-primary; }
+  .btn-danger { @apply bg-danger text-white shadow-sm hover:bg-danger/90; }
+  .btn-success { @apply bg-success text-white shadow-sm hover:bg-success/90; }
+
+  /* Form System */
+  .input { @apply flex h-8 w-full rounded-md border border-border-strong bg-bg-primary px-3 py-1 text-sm text-text-primary shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary disabled:cursor-not-allowed disabled:opacity-50; }
+  .textarea { @apply flex min-h-[80px] w-full rounded-md border border-border-strong bg-bg-primary px-3 py-2 text-sm text-text-primary shadow-sm placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary disabled:cursor-not-allowed disabled:opacity-50; }
+  .select { @apply flex h-8 w-full rounded-md border border-border-strong bg-bg-primary px-3 py-1 text-sm text-text-primary shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary disabled:cursor-not-allowed disabled:opacity-50 pr-8 appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%239CA3AF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:1em_1em] bg-no-repeat bg-[right_0.5rem_center]; }
+  
+  /* Table System */
+  .table { @apply w-full caption-bottom text-sm border-collapse; }
+  .table-header { @apply border-b border-border-strong bg-bg-secondary text-left align-middle font-medium text-text-secondary [&_th]:h-10 [&_th]:px-4 [&_th]:py-2; }
+  .table-row { @apply border-b border-border-default transition-colors hover:bg-bg-secondary/50 data-[state=selected]:bg-bg-tertiary; }
+  .table-cell { @apply px-4 py-2 align-middle text-text-primary; }
+
+  /* Badge System */
+  .badge { @apply inline-flex items-center rounded-sm border px-2 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-accent-primary focus:ring-offset-2; }
+  .badge-todo { @apply border-border-strong bg-bg-secondary text-text-secondary; }
+  .badge-progress { @apply border-accent-primary/20 bg-accent-primary/10 text-accent-primary; }
+  .badge-review { @apply border-warning/20 bg-warning/10 text-warning; }
+  .badge-completed { @apply border-success/20 bg-success/10 text-success; }
+  .badge-blocked { @apply border-danger/20 bg-danger/10 text-danger; }
+  .badge-info { @apply border-blue-500/20 bg-blue-500/10 text-blue-500; }
+
+  /* Task Priority System */
+  .priority-low { @apply text-text-muted flex items-center gap-1.5 font-medium text-sm; }
+  .priority-medium { @apply text-warning flex items-center gap-1.5 font-medium text-sm; }
+  .priority-high { @apply text-danger flex items-center gap-1.5 font-medium text-sm; }
+  .priority-critical { @apply text-danger font-bold flex items-center gap-1.5 text-sm; }
+}
+
+@layer base {
+  * {
+    @apply border-border-default outline-ring;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-bg-primary text-text-primary antialiased;
+  }
 }
