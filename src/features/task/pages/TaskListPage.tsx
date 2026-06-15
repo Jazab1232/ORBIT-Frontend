@@ -2,17 +2,6 @@
 
 import React from 'react';
 import { Plus, MoreHorizontal, ArrowUpDown } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 
 const DUMMY_TASKS = [
   { id: 'TASK-8782', title: "You can't compress the program without quantifying the open-source SSD pixel!", status: 'In Progress', priority: 'High', assignee: 'Jane Doe' },
@@ -25,19 +14,19 @@ const DUMMY_TASKS = [
 
 const getStatusBadge = (status: string) => {
   switch (status) {
-    case 'Done': return <Badge variant="default" className="bg-emerald-500 hover:bg-emerald-600">{status}</Badge>;
-    case 'In Progress': return <Badge variant="secondary" className="bg-blue-100 text-blue-800 hover:bg-blue-200">{status}</Badge>;
-    case 'Canceled': return <Badge variant="outline" className="text-gray-500 border-gray-300">{status}</Badge>;
-    default: return <Badge variant="secondary" className="bg-gray-100 text-gray-800 hover:bg-gray-200">{status}</Badge>;
+    case 'Done': return <span className="badge badge-completed">{status}</span>;
+    case 'In Progress': return <span className="badge badge-progress">{status}</span>;
+    case 'Canceled': return <span className="badge badge-todo">{status}</span>;
+    default: return <span className="badge badge-info">{status}</span>;
   }
 };
 
-const getPriorityColor = (priority: string) => {
+const getPriorityClass = (priority: string) => {
   switch (priority) {
-    case 'High': return 'text-red-600 bg-red-50';
-    case 'Medium': return 'text-amber-600 bg-amber-50';
-    case 'Low': return 'text-blue-600 bg-blue-50';
-    default: return 'text-gray-600 bg-gray-50';
+    case 'High': return 'priority-high';
+    case 'Medium': return 'priority-medium';
+    case 'Low': return 'priority-low';
+    default: return 'text-text-muted font-medium text-sm';
   }
 };
 
@@ -46,69 +35,69 @@ export const TaskListPage = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Tasks</h1>
-          <p className="text-gray-500 text-sm mt-1">Manage and track your team's tasks.</p>
+          <h1 className="text-page-title">Tasks</h1>
+          <p className="text-body text-text-secondary mt-1">Manage and track your team&apos;s tasks.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700">
+        <button className="btn btn-primary">
           <Plus className="w-4 h-4 mr-2" />
           Create Task
-        </Button>
+        </button>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-gray-200 flex items-center gap-4">
-          <Input 
-            placeholder="Filter tasks..." 
-            className="max-w-sm bg-gray-50 h-9"
+      <div className="card">
+        <div className="card-header flex items-center gap-4">
+          <input
+            placeholder="Filter tasks..."
+            className="input max-w-sm"
           />
         </div>
-        
-        <Table>
-          <TableHeader className="bg-gray-50/50">
-            <TableRow>
-              <TableHead className="w-[100px] font-semibold">Task</TableHead>
-              <TableHead className="font-semibold">Title</TableHead>
-              <TableHead className="w-[120px] font-semibold">Status</TableHead>
-              <TableHead className="w-[120px] font-semibold">
-                <div className="flex items-center gap-1 cursor-pointer hover:text-gray-900 transition-colors">
+
+        <table className="table">
+          <thead>
+            <tr className="table-header">
+              <th className="w-[100px]">Task</th>
+              <th>Title</th>
+              <th className="w-[120px]">Status</th>
+              <th className="w-[120px]">
+                <div className="flex items-center gap-1 cursor-pointer hover:text-text-primary transition-colors">
                   Priority
                   <ArrowUpDown className="w-3 h-3" />
                 </div>
-              </TableHead>
-              <TableHead className="w-[150px] font-semibold">Assignee</TableHead>
-              <TableHead className="w-[50px]"></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
+              </th>
+              <th className="w-[150px]">Assignee</th>
+              <th className="w-[50px]"></th>
+            </tr>
+          </thead>
+          <tbody>
             {DUMMY_TASKS.map((task) => (
-              <TableRow key={task.id} className="hover:bg-gray-50 transition-colors">
-                <TableCell className="font-medium text-gray-900">{task.id}</TableCell>
-                <TableCell className="max-w-[300px] truncate" title={task.title}>
+              <tr key={task.id} className="table-row">
+                <td className="table-cell font-mono text-text-secondary">{task.id}</td>
+                <td className="table-cell max-w-[300px] truncate font-medium" title={task.title}>
                   {task.title}
-                </TableCell>
-                <TableCell>{getStatusBadge(task.status)}</TableCell>
-                <TableCell>
-                  <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${getPriorityColor(task.priority)}`}>
+                </td>
+                <td className="table-cell">{getStatusBadge(task.status)}</td>
+                <td className="table-cell">
+                  <span className={getPriorityClass(task.priority)}>
                     {task.priority}
                   </span>
-                </TableCell>
-                <TableCell>
+                </td>
+                <td className="table-cell">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-gray-200 to-gray-300 flex items-center justify-center text-[10px] font-bold text-gray-700 border border-white shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-bg-tertiary flex items-center justify-center text-[10px] font-bold text-text-primary border border-border-default shadow-sm">
                       {task.assignee.charAt(0)}
                     </div>
-                    <span className="text-sm text-gray-600">{task.assignee}</span>
+                    <span className="text-sm text-text-secondary">{task.assignee}</span>
                   </div>
-                </TableCell>
-                <TableCell>
-                  <Button variant="ghost" size="icon" className="h-8 w-8">
-                    <MoreHorizontal className="w-4 h-4 text-gray-500" />
-                  </Button>
-                </TableCell>
-              </TableRow>
+                </td>
+                <td className="table-cell">
+                  <button className="btn btn-ghost w-8 p-0">
+                    <MoreHorizontal className="w-4 h-4" />
+                  </button>
+                </td>
+              </tr>
             ))}
-          </TableBody>
-        </Table>
+          </tbody>
+        </table>
       </div>
     </div>
   );
